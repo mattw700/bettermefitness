@@ -140,6 +140,31 @@ header{background-image:linear-gradient(90deg,transparent,rgba(230,55,60,.55) 50
 .ann .annm img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0B0B0C}
 .ann .annm:focus-visible{outline:2px solid #fff;outline-offset:-3px}
 .ann .annm .zm{position:absolute;right:10px;bottom:10px;width:32px;height:32px;border-radius:16px;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;pointer-events:none}
+@media (max-height:420px) and (orientation:landscape){#sheet .in:has(.remsteps){padding-top:8px}#sheet .in:has(.remsteps) .grab{margin-bottom:6px}.remsteps{padding:8px 14px}.remsteps .steps{gap:4px}.remsteps .steps .n{width:26px;height:26px}}
+/* welcome tour: full screen on phones, a centred card on tablets and computers */
+.tour{position:fixed;inset:0;z-index:6;background:var(--bg);display:flex;justify-content:center;align-items:center}
+.tour .box{position:relative;width:100%;height:100%;max-width:560px;display:flex;flex-direction:column;padding:calc(60px + env(safe-area-inset-top,0px)) env(safe-area-inset-right,0px) calc(20px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)}
+.tour .skip{position:absolute;z-index:1;right:calc(8px + env(safe-area-inset-right,0px));top:calc(8px + env(safe-area-inset-top,0px));min-height:44px;padding:0 14px;border:0;background:none;color:var(--mut);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+.tour .mid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.tour .track{min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.tour .track::-webkit-scrollbar{display:none}.tour .track:focus{outline:none}
+.tour .pg{flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;scrollbar-width:none;padding:28px 24px 12px;text-align:center}
+.tour .big{width:104px;height:104px;margin:0 auto;border-radius:30px;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 0 30px rgba(230,55,60,.5)}
+.tour h2{text-wrap:balance;margin:26px 0 8px;font-size:29px;line-height:1.15}.tour .tx{margin:0;color:var(--mut);font-size:16.5px;text-wrap:pretty}.tour .tx b{color:var(--ink);font-weight:600}
+.tour .rows{display:grid;gap:10px;margin-top:20px;text-align:left}
+.tour .rw{display:flex;align-items:center;gap:12px;min-height:66px;box-sizing:border-box;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.tour .rw>div{flex:1;min-width:0}.tour .rw b{font-weight:600}.tour .rw>div>b{display:block}.tour .rw .sm{display:block;line-height:1.4;text-wrap:balance}
+.tour .yay{display:inline-block;font-family:'Kaushan Script','Russo One',cursive;font-weight:400;font-size:27px;line-height:1.1;color:#FF4A50;text-shadow:0 0 14px rgba(230,55,60,.65);transform:rotate(-3deg);vertical-align:middle}
+.tour .rw:has(.yay){border-color:var(--red);background:linear-gradient(100deg,rgba(230,55,60,.22),rgba(230,55,60,.04)),var(--card)}.tour .rw:has(.yay) .cico{background:var(--red);border-color:var(--red);color:#fff}
+.tour .ex{display:block;margin-bottom:-2px;font-size:14px;color:var(--mut)}
+.tour .pill2{flex:none;padding:8px 16px;border-radius:12px;background:var(--btn);font-weight:600;font-size:15px;box-shadow:0 0 0 2px var(--red),0 0 16px rgba(230,55,60,.6)}
+.tour .st{padding:14px}.tour .st .steps{width:100%;gap:12px}.tour .steps .ki svg{vertical-align:-3px}.tour .rows .btn{width:100%;min-height:50px;font-size:16px}.tour .err{margin:0;font-size:14px;text-align:center;color:#ff8a8e}.tour .err:empty{display:none}.tour .ok{border-color:#1F8F4E}.tour .ok .cico{color:var(--good);background:rgba(76,195,138,.14);border-color:rgba(76,195,138,.4)}.tour .dots[hidden]{display:none}
+.tour .ft{flex:none;padding:14px 24px 0}.tour .ft .btn{width:100%;min-height:50px;font-size:16px}
+.tour .dots{display:flex;justify-content:center;gap:8px;margin-bottom:16px}.tour .dots i{width:8px;height:8px;border-radius:4px;background:#3A3A3F;transition:width .2s}.tour .dots i.on{width:24px;background:var(--red)}
+@media (max-height:700px){.tour .box{padding-top:calc(48px + env(safe-area-inset-top,0px))}.tour .pg{padding-top:20px}.tour .big{width:76px;height:76px;border-radius:22px}.tour .big svg{width:38px;height:38px}.tour h2{margin-top:18px;font-size:25px}.tour .rows{margin-top:14px;gap:8px}.tour .rw{min-height:58px;padding:6px 12px}}
+@media (min-width:700px) and (min-height:561px){.tour{background:rgba(0,0,0,.72)}.tour .box{height:auto;max-height:90%;max-width:480px;padding:44px 0 24px;border-radius:24px;border:1px solid #3A3A3F;background:#121214}.tour .mid{flex:0 1 auto}}
+@media (max-height:560px) and (orientation:landscape){.tour .box{max-width:none;padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}.tour .pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:center;padding:12px max(24px,calc(50% - 360px))}.tour .big{width:60px;height:60px;border-radius:18px}.tour .big svg{width:30px;height:30px}.tour h2{margin:12px 0 4px;font-size:22px}.tour .tx{font-size:15px}.tour .rows{margin:0;gap:6px}.tour .rw{min-height:52px;padding:5px 12px;font-size:15px;line-height:1.3}.tour .ft{display:flex;align-items:center;gap:20px;padding:8px max(24px,calc(50% - 360px)) 0}.tour .dots{margin:0;flex:none}.tour .ft .btn{flex:1;width:auto;min-height:44px}.tour .skip{top:calc(2px + env(safe-area-inset-top,0px));right:auto;left:calc(8px + env(safe-area-inset-left,0px))}}
+@media (prefers-reduced-motion:reduce){.tour .dots i{transition:none}}
 .annbox{position:fixed;inset:0;z-index:6;background:rgba(0,0,0,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(56px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))}
 .annbox img{display:block;max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:10px}
 .annbox .cap{flex:none;color:#fff;font-family:'Russo One',Inter,sans-serif;font-size:16px;text-align:center;max-width:min(92vw,640px);overflow-wrap:anywhere}
@@ -263,6 +288,26 @@ nav .dot{position:absolute;top:2px;right:8px;width:8px;height:8px;border-radius:
 .title h1{font-size:28px;text-wrap:balance}
 .ccard{padding:4px 8px}
 .crow{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 4px;color:var(--ink);text-decoration:none;border-radius:12px;-webkit-tap-highlight-color:transparent}
+/* Help and FAQ page */
+.hq{display:flex;align-items:center;gap:10px;background:#151517;border:1px solid #3A3A3F;border-radius:14px;padding:0 14px;color:var(--mut);margin:0 0 4px}
+.hq input{all:unset;box-sizing:border-box;flex:1;min-width:0;padding:13px 0;color:var(--ink);font-size:16px}
+.hq input::placeholder{color:var(--mut)}
+.hback{all:unset;display:inline-flex;align-items:center;gap:2px;color:var(--mut);font-size:15px;cursor:pointer;padding:6px 8px 6px 0;margin:0 0 4px -2px;-webkit-tap-highlight-color:transparent}
+.hback:focus-visible{box-shadow:0 0 0 3px rgba(230,55,60,.45);border-radius:8px}
+.hwrap{max-width:760px}
+.hgrp{padding:0 16px}
+.faq{border-bottom:1px solid #202023}.faq:last-child{border-bottom:0}
+.faq summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 0;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:48px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary span{flex:1;min-width:0}
+.faq summary svg{flex:none;color:var(--mut);transition:transform .15s}
+.faq[open] summary svg{transform:rotate(90deg);color:var(--red)}
+.faq summary:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(230,55,60,.45);border-radius:8px}
+.faq .fa{padding:0 0 16px;color:#d6d6da;font-size:15px;line-height:1.5}
+.faq .fa p{margin:0 0 8px}.faq .fa p:last-child{margin:0}.faq .fa b{color:var(--ink)}
+.fsteps{list-style:none;margin:6px 0 8px;padding:0}.fsteps li{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.fsteps .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--red);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px;color:#fff}
+.hhelp{border-color:var(--red);margin-top:18px}
 .crow+.crow{border-top:1px solid #202023}
 .crow:focus{outline:none}
 .crow:focus-visible{box-shadow:0 0 0 3px rgba(230,55,60,.45),0 0 14px rgba(230,55,60,.5)}
@@ -857,6 +902,11 @@ const SAT = [{t:'09:00',n:'Open Gym Strength',cap:12}];
 const DN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const ICON = {
+  spark:'<path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.7L12 17.5l-5.9 3.3 1.3-6.7L2.5 9.5l6.6-.8z"/>',
+  bag:'<path d="M6 8h12l1 13H5z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/>',
+  bottle:'<path d="M10 2h4v3h-4zM9 5h6v3l1 2v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10l1-2zM8 13h8"/>',
+  towel:'<path d="M3 5h18"/><path d="M6 5v15h12V5M6 16h12"/>',
+  shirt:'<path d="M8 3l-6 4 2.5 4L7 9.5V21h10V9.5L19.5 11 22 7l-6-4a4 4 0 0 1-8 0z"/>',
   eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
   home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
@@ -887,6 +937,7 @@ const ICON = {
   down:'<path d="M6 9l6 6 6-6"/>',
   doc:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
   camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>',
+  help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.6 2.6 0 1 1 5 .8c0 1.6-2.5 2-2.5 3.7M12 17.5v.01"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   upload:'<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/>',
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/>'
@@ -1443,7 +1494,7 @@ function cProfile() {
   h += '<div class="lbl sec">Legal</div><div class="card" style="padding:4px 16px">' + ['waiver', 'terms', 'privacy'].map(k => { const x = signOf(u.id), dn = x && x[k];
     return `<button class="li" data-act="legal" data-k="${k}" style="all:unset;display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #202023;width:100%;cursor:pointer"><span style="color:var(--red)">${ico(k === 'privacy' ? 'user' : 'doc', 20)}</span><div class="sp"><div style="font-weight:600">${LEGAL[k].title}</div><div class="mut sm">${k === 'privacy' ? 'How your information is used' : dn ? 'Signed ' + fmtDate(ymd(new Date(dn.at))) + (dn.v !== LEGAL[k].v ? ' · <span class="warn">update needs signing</span>' : '') : '<span class="warn">Not signed yet</span>'}</div></div>${ico('chev', 18)}</button>`; }).join('') + '</div>';
   if (!signed(u.id)) h += '<button class="btn full" data-act="sign" style="margin-top:10px">Review and sign</button>';
-  h += `<div class="lbl sec">Questions?</div><div class="card ccard"><a class="crow" href="mailto:${esc(contactEmail())}">${'<span class="cico">' + ico('mail', 20) + '</span>'}<span class="ctx"><span class="cl">Email us</span><span class="cv">${esc(contactEmail()).replace('@', '<wbr>@')}</span></span></a></div>`;
+  h += `<div class="lbl sec">Questions?</div><div class="card ccard"><button class="crow" data-act="help" type="button" style="all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 4px;width:100%;cursor:pointer"><span class="cico">${ico('help', 20)}</span><span class="ctx"><span class="cl">Help &amp; FAQ</span><span class="cv">Booking, credits and guests</span></span>${ico('chev', 18)}</button><a class="crow" href="mailto:${esc(contactEmail())}">${'<span class="cico">' + ico('mail', 20) + '</span>'}<span class="ctx"><span class="cl">Email us</span><span class="cv">${esc(contactEmail()).replace('@', '<wbr>@')}</span></span></a></div>`;
   return h + '<button class="btn o full" data-act="signout" style="margin-top:16px">Sign out</button></div></div>';
 }
 
@@ -2612,7 +2663,7 @@ function legalPage() {
 
 /* ---------- sheets ---------- */
 const sheet = document.getElementById('sheet'), sheetIn = document.getElementById('sheetIn');
-const sheetLocked = () => ui.sheetKind === 'setup' || ui.sheetKind === 'sign';
+const sheetLocked = () => ui.sheetKind === 'sign';
 function openSheet(html, opts) {
   /* Every pop up gets the red X, unless it brings its own or can't be dismissed (the first-login setup). */
   const auto = !(opts && opts.noX) && !/class="xbtn"/.test(html);
@@ -2951,26 +3002,89 @@ function pushSheet() {
     <div class="stack" style="margin-top:14px"><button class="btn" data-act="pushon">${ico('bell', 18)}Turn on notifications</button><button class="btn o" data-act="pushskip" style="border:0">Maybe later</button></div>
     ${livePush() ? '' : '<p class="mut sm" style="margin:8px 0 0">Beta: turning this on is simulated. The full version asks your phone for permission.</p>'}`);
 }
-/* ---------- first-login setup: add to Home Screen + turn on notifications (required once) ---------- */
+/* ---------- welcome tour: how the app works, then adding it to the Home Screen and turning on notifications ----------
+   Someone who just signed their first waiver on this device gets every page. Everyone else on a phone or tablet that isn't set up yet
+   (an existing member's new phone, or the Home Screen app's first opening) gets only the setup pages they still need. */
 const setupOf = u => (S.setup && S.setup[u]) || {};
 const setupDone = u => !!setupOf(u).done;
-function setupSheet() {
-  const u = S.me, st = setupOf(u), ios = isIOS(), inTab = !isStandalone(), home = !!st.home || isStandalone(), push = !!st.push || pushOn(u), pushDone = push || !!st.pushSkip;
-  const badge = (n, ok) => `<span class="nb" style="${ok ? 'background:#1F8F4E;box-shadow:0 0 10px rgba(31,143,78,.5)' : ''}">${ok ? ico('check', 18) : n}</span>`;
-  const how = ios
-    ? `<ol class="steps"><li><span class="n s">a</span><span>Open in Safari, tap Share <span class="ki">${ico('share', 16)}</span></span></li><li><span class="n s">b</span><span>Tap <b>Add to Home Screen</b> <span class="ki">${ico('plus', 16)}</span></span></li><li><span class="n s">c</span><span>Open BetterMe from your Home Screen</span></li></ol>`
-    : `<ol class="steps"><li><span class="n s">a</span><span>Open your browser menu</span></li><li><span class="n s">b</span><span>Tap <b>Add to Home screen</b> or <b>Install app</b></span></li></ol>`;
-  openSheet(`<div class="hd" style="font-size:26px;text-align:center">Set up your app</div>
-    <p class="mut sm" style="text-align:center;margin:6px 0 16px">Two quick steps so you never miss a class.</p>
-    <div class="card stack" style="gap:12px"><div class="row" style="gap:12px">${badge(1, home)}<div class="hd" style="font-size:19px">Add to your Home Screen</div></div>
-      ${home ? '<div class="mut sm">Done. BetterMe is on your Home Screen.</div>' : how + '<button class="btn o" data-act="setuphome">I added it</button>'}</div>
-    <div class="card stack" style="gap:12px;margin-top:12px"><div class="row" style="gap:12px">${badge(2, push)}<div class="hd" style="font-size:19px">Turn on notifications</div></div>
-      ${push ? '<div class="mut sm">Done. You\'ll get class changes and messages from Coach Kwan.</div>' : (ios && inTab ? '<div class="mut sm">Notifications only work in the Home Screen app. Open <b>BetterMe</b> from your Home Screen icon to turn them on.</div>' : '<div class="mut sm">Tap the button, then tap <b>Allow</b> when your phone asks.</div><button class="btn o" data-act="setuppush">' + ico('bell', 18) + 'Turn on notifications</button>')}</div>
-    <button class="btn full" data-act="setupgo" style="margin-top:16px">${home && push ? 'Continue' : 'Continue for now'}</button>
-    ${home && push ? '' : '<p class="mut sm" style="text-align:center;margin:8px 0 0">You can set this up any time from Profile.</p>'}
-    ${livePush() ? '' : '<p class="mut sm" style="margin:8px 0 0;text-align:center">Beta: notifications are simulated. The full version asks your phone for permission.</p>'}`, {noX:true});
-  ui.sheetKind = 'setup';
+const setSetup = o => { S.setup = S.setup || {}; S.setup[S.me] = {...setupOf(S.me), ...o}; };
+const isTouchDev = () => isIOS() || /Android/i.test(navigator.userAgent || '') || !isDesk();
+/* the steps for adding the app; also used by the reminder pop up */
+const homeSteps = more => (isIOS()
+  ? [`In Safari, tap <b>Share</b> <span class="ki">${ico('share', 16)}</span>. If you don't see it, tap <b>•••</b> first`, `Tap <b>Add to Home Screen</b> <span class="ki">${ico('plus', 16)}</span>`, 'Open <b>BetterMe</b> from your Home Screen and sign in']
+  : ['Open your browser menu', 'Tap <b>Add to Home screen</b> or <b>Install app</b>', 'Open <b>BetterMe</b> from your Home screen']).concat(more || []);
+const stepList = a => '<ol class="steps">' + a.map((t, i) => `<li><span class="n">${i + 1}</span><span>${t}</span></li>`).join('') + '</ol>';
+/* what to bring: Coach Kwan still has to confirm this list */
+const TOUR_BRING = [['bottle', 'Water bottle'], ['towel', 'Towel'], ['shirt', 'Workout clothes and sneakers'], ['spark', '<span class="yay">Good attitude!</span>']];
+/* which pages this person needs now; none = no tour */
+function tourPages() {
+  const u = me(); if (!u || u.role !== 'client' || viewingAs() || !signed(u.id)) return [];
+  const st = setupOf(u.id), app = isStandalone(), all = !!ui.tourGo || !!(st.fresh && !st.tour)
+    || app && !st.done && Date.now() - signOf(u.id).waiver.at < 7 * 864e5;   /* a new member who left Safari at the first page to open the iPhone app, which can't see what Safari saved */   /* tourGo: the beta test button */
+  /* Android shares its storage between the browser and the app: after a tour or reminder in the browser, the app asks once about notifications */
+  const later = app && !st.app && (st.tour || nudgeSt().n);
+  const setup = ui.tourGo || isTouchDev() && (!st.done || later);
+  return [...(setup && !app ? ['home'] : []), ...(setup && (ui.tourGo || !pushOn(u.id)) ? ['push'] : []), ...(all ? ['book', 'bring', 'set'] : [])];
 }
+const tourRow = (i, t, sub) => `<div class="rw"><span class="cico">${ico(i, 20)}</span><div><b>${t}</b>${sub ? `<span class="mut sm">${sub}</span>` : ''}</div></div>`;
+/* iPhones only allow notifications in the Home Screen app, so in Safari the page says what happens there */
+const tourPushAsk = () => !(isIOS() && !isStandalone());
+function tourPushRows() {
+  if (pushOn(S.me)) return '<div class="rw ok" role="status"><span class="cico">' + ico('check', 20) + '</span><div><b>Notifications are on</b></div></div>';
+  if (!tourPushAsk()) return '<div class="rw st">' + stepList(['Open <b>BetterMe</b> from your Home Screen', 'Tap <b>Turn on notifications</b>', 'Tap <b>Allow</b>']) + '</div>';
+  return `<button type="button" class="btn" data-act="tourpush">${ico('bell', 18)}Turn on notifications</button><p class="err" role="alert"></p>`;
+}
+function tourOpen(keys) {
+  if (document.getElementById('tour')) return;
+  const next = S.classes.filter(c => !isPast(c)).sort(byWhen), c = next[0], ok = !c || cover(S.me, c).ok || c.booked.some(b => b.u === S.me);
+  const times = [...new Set(next.map(x => x.time))], left = c ? c.cap - count(c) : 0, row = tourRow;
+  const pg = (k, i, h, tx, rows) => `<section class="pg" data-k="${k}"><div><div class="big">${ico(i, 52)}</div><h2 class="hd">${h}</h2>${tx ? `<p class="tx">${tx}</p>` : ''}</div>${rows ? `<div class="rows">${rows}</div>` : ''}</section>`;
+  const P = {
+    book: () => pg('book', 'cal', 'Book your class', (ok ? 'Open <b>Classes</b>, pick a day, then tap <b>Book</b>.' : 'Pick a plan in the <b>Shop</b> first. Then open <b>Classes</b>, pick a day and tap <b>Book</b>.') + ' You get a reminder before class.',
+      c ? `<span class="ex">Example</span><div class="rw"><div><b>${DN[dow(c.date)]} · ${fmtTime(c.time)}</b><span class="mut sm">${esc(c.name)}${left > 0 ? ' · <span style="white-space:nowrap">' + left + (left === 1 ? ' spot' : ' spots') + ' left</span>' : ''}</span></div><span class="pill2">Book</span></div>` : ''),
+    bring: () => pg('bring', 'bag', 'What to bring', '', TOUR_BRING.map(x => row(x[0], x[1])).join('')),
+    home: () => pg('home', 'plus', 'Add to your Home Screen', 'Open BetterMe like any other app.', '<div class="rw st">' + stepList(homeSteps()) + '</div>'),
+    push: () => pg('push', 'bell', 'Turn on notifications', 'Get class changes, reminders and messages from Coach Kwan.' + (tourPushAsk() ? '' : ' On iPhone, they work in the Home Screen app.'), tourPushRows()),
+    set: () => pg('set', 'check', 'You\'re all set', '', row('cal', 'Classes', 'Monday to Friday' + (times.length === 1 ? ', ' + fmtTime(times[0]) : '') + '. Tap a class location for directions.') + row('bell', 'The bell', 'Class changes and messages from Coach Kwan') + row('user', 'Profile', 'Your plan and settings'))};
+  const el = document.createElement('div'); el.className = 'tour'; el.id = 'tour'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Welcome tour');
+  el.innerHTML = `<div class="box"><button type="button" class="skip" data-act="tourx"></button><div class="mid"><div class="track" tabindex="-1">${keys.map(k => P[k]()).join('')}</div></div><div class="ft"><div class="dots" aria-hidden="true"${keys.length < 2 ? ' hidden' : ''}>${keys.map(() => '<i></i>').join('')}</div><button type="button" class="btn" data-act="tournext" data-end="${!keys.includes('set') ? '' : ok ? 'classes' : 'shop'}"></button></div></div>`;
+  document.body.appendChild(el); document.getElementById('app').inert = true; tourAt(0, true);
+  const tr = el.querySelector('.track'); tr.addEventListener('scroll', () => tourAt(Math.round(tr.scrollLeft / (tr.clientWidth || 1))), {passive: true});
+  tr.focus({preventScroll: true});
+}
+function tourAt(i, force) {
+  const el = document.getElementById('tour'); if (!el || !force && ui.tourI === i) return; ui.tourI = i;
+  const pgs = el.querySelectorAll('.pg'), last = i >= pgs.length - 1, b = el.querySelector('.ft .btn'), ask = pgs[i] && pgs[i].dataset.k === 'push' && tourPushAsk() && !pushOn(S.me);
+  el.querySelectorAll('.dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+  b.textContent = ask ? 'Not now' : !last ? 'Next' : b.dataset.end === 'shop' ? 'See plans' : b.dataset.end ? 'Book a class' : 'Done';
+  b.classList.toggle('o', !!ask);
+  el.querySelector('.skip').textContent = last ? 'Close' : 'Skip';
+}
+function tourNext() {
+  const el = document.getElementById('tour'); if (!el) return; const i = ui.tourI || 0;
+  if (i >= el.querySelectorAll('.pg').length - 1) return tourClose(el.querySelector('.ft .btn').dataset.end);
+  const tr = el.querySelector('.track'); tr.scrollTo({left: (i + 1) * tr.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+}
+async function tourPush(btn) {
+  btn.disabled = true;
+  let r = 'ok';
+  if (livePush()) r = await enablePush();
+  else try { if (typeof Notification !== 'undefined' && Notification.requestPermission) Promise.resolve(Notification.requestPermission()).catch(() => {}); } catch (e) {}   /* sample logins: pretend */
+  const box = document.querySelector('#tour .pg[data-k=push] .rows');
+  if (r === 'ok') { S.pushOk = S.pushOk || {}; S.pushOk[S.me] = true; (S.prefs[S.me] = S.prefs[S.me] || {}).push = true; setSetup({push: true}); DB.save(); if (box) { box.innerHTML = tourPushRows(); tourAt(ui.tourI || 0, true); } return; }
+  btn.disabled = false; if (box) box.querySelector('.err').textContent = pushMsg(r);
+}
+/* tab: where to go next. drop: only take it off the screen (signed out), it still counts as not seen.
+   at = when the tour was finished or skipped: the Home Screen reminders count from it */
+function tourClose(tab, drop) {
+  const el = document.getElementById('tour'); if (!el) return false;
+  el.remove(); document.getElementById('app').inert = false; ui.tourI = 0; ui.tourGo = false;
+  if (drop) return true;
+  setSetup({tour: Date.now(), done: true, at: Date.now(), ...(isStandalone() ? {app: true, home: true} : {})});
+  if (tab) { ui.tab = tab; ui.day = ui.day < today() ? today() : ui.day; }
+  DB.save(); render(); if (tab) mainEl.scrollTop = 0; return true;
+}
+window.addEventListener('resize', () => { const el = document.getElementById('tour'); if (el) { const tr = el.querySelector('.track'), i = ui.tourI || 0; tr.scrollLeft = i * tr.clientWidth; } });
 /* ---------- client bell: notifications live in a pop up, not on Home ---------- */
 const myNotices = u => S.notices.filter(n => n.to === u).sort((a, b) => b.at - a.at);
 const unreadCount = u => S.notices.filter(n => n.to === u && !n.read).length;
@@ -3023,7 +3137,47 @@ const TABS = {client:[['home','Home','home'],['classes','Classes','cal'],['shop'
 function shopPreview() {
   return `<div class="card row" style="border-color:var(--red);margin-bottom:12px"><div class="sp"><div style="font-weight:600">Preview: this is what members see</div><div class="mut sm">Buttons are turned off here. Change prices in Sales.</div></div><button class="btn o s" data-act="tab" data-t="sales">Back</button></div>` + cShop();
 }
-const VIEWS = {shopprev:shopPreview, home:cHome, classes:cClasses, shop:cShop, videos:cVideos, profile:cProfile, today:kToday, schedule:kSchedule, members:kMembers, kvideos:kVideos, sales:kSales, site:kSite, alerts:kAlerts, chal:kChallenges, kchal:kChallenges};
+
+/* ---------- Help and FAQ (members) ---------- */
+function helpData() {
+  const cut = R('cutoff'), cr = R('credit'), ah = R('ahead'), fo = founderOff(), P = x => '<p>' + x + '</p>';
+  const cancelA = cut ? P('Yes. Open the class and tap <b>Cancel booking</b> up to ' + cut + (cut === 1 ? ' hour' : ' hours') + ' before it starts, and your class credit comes back. After that, or if you miss class, it counts as used.') : P('Yes. Open the class and tap <b>Cancel booking</b> any time before it starts. There is no late fee, and your class credit comes back.');
+  const credA = P('Class packages come with 8 or 12 classes, and a drop-in is 1 class. Each class you book uses one credit.') + P(cr === 'never' ? 'Credits never expire.' : 'Credits are good for ' + (cr === 'vagaro' ? '1 month' : cr + ' days') + ' from purchase.') + P('Your credits left are on <b>Profile</b>.');
+  const hs = '<ol class="fsteps"><li><span class="n">1</span><span>Open ' + esc(location.host.indexOf('github.io') > -1 ? 'the app' : 'bettermefitness.app') + ' in <b>Safari</b></span></li><li><span class="n">2</span><span>Tap the <b>Share</b> button</span></li><li><span class="n">3</span><span>Tap <b>Add to Home Screen</b></span></li><li><span class="n">4</span><span>Open <b>BetterMe</b> from your Home Screen</span></li></ol><p class="mut sm">On Android, open the browser menu and tap <b>Add to Home screen</b> or <b>Install app</b>.</p>';
+  return [
+    ['Booking and classes', [
+      ['How do I book a class', P('Open <b>Classes</b>, tap a time, then tap <b>Book</b>. You can book up to ' + ah + ' days ahead, and you get a reminder before class.')],
+      ['Can I cancel a class', cancelA],
+      ['What if a class is full', P('Tap <b>Waitlist</b>. If a spot opens, we book you in and let you know.')],
+      ['Where are classes held', P('Open any class in <b>Classes</b> to see the address and directions.')]]],
+    ['Plans and credits', [
+      ['How do class credits work', credA],
+      ['What does Founder Membership include', P('Unlimited classes Monday to Friday, 1 free guest pass every month' + (fo ? ', and ' + fo + '% off challenge entry' : '') + '. No contract.')],
+      ['How do I change or cancel my membership', P('Contact Coach Kwan at <b>' + esc(contactEmail()) + '</b> and he will take care of it.')],
+      ['When am I charged', P('Founder renews on the date shown on <b>Profile</b>. Your card is charged on that date, never before.')]]],
+    ['Guests and friends', [
+      ['How do I bring a guest', P('Founders get 1 free guest pass each month. Open a class you booked, enter your guest\'s name and email under <b>Bring a guest</b>, and tap <b>Add guest</b>. They sign a waiver from an emailed link.')],
+      ['Can I share my classes with a friend', P('Yes. On <b>Profile</b>, enter their email under <b>Share my classes</b>. They need a BetterMe account and a signed waiver before they can book.')]]],
+    ['Using the app', [
+      ['How do I add BetterMe to my Home Screen', hs],
+      ['How do I get reminders', P('Turn on <b>Phone notifications</b> and your reminders on <b>Profile</b>. On iPhone, add BetterMe to your Home Screen first, then open it from there.')],
+      ['I can\'t sign in', P('BetterMe emails you a 6-digit code, so there is no password. Check your spam folder if it does not show up, or email us.')]]]
+  ];
+}
+function cHelp() {
+  let h = `<div class="hwrap"><button class="hback" data-act="helpback" type="button">${ico('chev', 18).replace('<svg ', '<svg style="transform:rotate(180deg)" ')}Profile</button>` + titleBlock('', 'Help &amp; FAQ');
+  h += `<div class="hq">${ico('search', 18)}<input id="hq" type="search" placeholder="Search questions" autocomplete="off" autocapitalize="none" aria-label="Search questions" enterkeyhint="search"></div>`;
+  h += '<div id="hlist">' + helpData().map(([g, qs]) => `<div class="hgrp-w"><div class="lbl sec">${g}</div><div class="card hgrp">${qs.map(([q, a]) => `<details class="faq"><summary><span>${q}</span>${ico('chev', 18)}</summary><div class="fa">${a}</div></details>`).join('')}</div></div>`).join('') + '</div>';
+  h += '<p id="hnone" class="mut sm" style="text-align:center;padding:18px 8px" hidden>Nothing matches that. Email us and we will help.</p>';
+  h += `<div class="card hhelp"><div class="hd" style="font-size:20px">Still need help?</div><div class="mut sm" style="margin:4px 0 12px">Email us and Coach Kwan will get back to you.</div><a class="btn full" href="mailto:${esc(contactEmail())}">Email ${esc(contactEmail())}</a></div></div>`;
+  return h;
+}
+function helpFind() {
+  const q = (ui.hq || '').trim().toLowerCase(); let any = false;
+  document.querySelectorAll('#hlist .hgrp-w').forEach(g => { let n = 0; g.querySelectorAll('.faq').forEach(f => { const m = !q || f.textContent.toLowerCase().includes(q); f.hidden = !m; if (q && m) f.open = true; if (m) n++; }); g.hidden = !n; if (n) any = true; });
+  const e = document.getElementById('hnone'); if (e) e.hidden = any;
+}
+const VIEWS = {help:cHelp, shopprev:shopPreview, home:cHome, classes:cClasses, shop:cShop, videos:cVideos, profile:cProfile, today:kToday, schedule:kSchedule, members:kMembers, kvideos:kVideos, sales:kSales, site:kSite, alerts:kAlerts, chal:kChallenges, kchal:kChallenges};
 /* one-line email: shrink font down to 11px, then middle ellipsis (full address stays in title) */
 function fitMail() {
   document.querySelectorAll('.phmail[data-full]').forEach(el => {
@@ -3049,12 +3203,12 @@ function render0() {
   if (GW_TOK) return gwPage();
   if (LEGAL_PG) return legalPage();
   const u = me();
-  if (!u) { hdr.innerHTML = ''; nav.hidden = true; mainEl.innerHTML = signedOut(); return; }
+  if (!u) { tourClose(null, true); hdr.innerHTML = ''; nav.hidden = true; mainEl.innerHTML = signedOut(); return; }
   const tabs = TABS[u.role];
   /* a reload (app update, iPhone freeing the page while idle) must not send people back to the first tab: restore the last tab and day for the same account */
   if (!uiRestored) { uiRestored = true; try { const r = JSON.parse(localStorage.getItem('betterme-ui-v1') || 'null'); if (r && r.u === S.me && Date.now() - r.t < 864e5 && tabs.some(t => t[0] === r.tab)) { ui.tab = r.tab; } } catch (e) {} }
-  if (!tabs.some(t => t[0] === ui.tab) && !(u.role === 'coach' && ['sales', 'shopprev'].includes(ui.tab))) ui.tab = tabs[0][0];
-  const navTab = ui.tab;
+  if (!tabs.some(t => t[0] === ui.tab) && !(u.role === 'coach' && ['sales', 'shopprev'].includes(ui.tab)) && !(u.role === 'client' && ui.tab === 'help')) ui.tab = tabs[0][0];
+  const navTab = ui.tab === 'help' ? 'profile' : ui.tab;
   const unreadCoach = u.role === 'coach' ? S.notices.filter(n => n.to === 'coach' && !n.read).length : 0;
   hdr.innerHTML = `<span class="logo"><img src="logo.png?v=3" width="834" height="355" decoding="sync" fetchpriority="high" alt="BetterMe Fitness and Performance"></span><span class="quote">Become a better<br>version of yourself</span>${superReal() ? '<button class="hbeta vasbtn" data-act="vasheet" aria-label="View as another role">View as</button>' : ''}${u.role === 'client' ? bellBtn(u.id) : ''}<button class="av" data-act="tab" data-t="${u.role === 'coach' ? 'sales' : u.role === 'admin' ? 'site' : 'profile'}" aria-label="Account">${esc(initials(u.name))}</button>`;
   nav.hidden = false;
@@ -3068,7 +3222,9 @@ function render0() {
   if (CK_WANT) setTimeout(ckOpen, 0);
   if (PAY_RET) setTimeout(payRet, 0);
   if (u.role === 'client' && !viewingAs() && !signed(u.id) && !sheet.classList.contains('on')) { ui.signAsked = true; signSheet(); }
-  if (u.role === 'client' && !viewingAs() && signed(u.id) && !setupDone(u.id) && !isDesk() && !sheet.classList.contains('on')) setupSheet();
+  if (document.getElementById('tour')) return;   /* the payment pop ups wait until the tour is closed */
+  if (ui.nudgeGo) { ui.nudgeGo = false; return nudgeSheet(); }   /* beta: the reminder test button */
+  if (!sheet.classList.contains('on')) { const k = tourPages(); if (k.length) return tourOpen(k); }
   if (u.role === 'client' && !viewingAs() && myReqs(u.id).length && ui.reqAsked !== myReqs(u.id).map(r => r.id).join() && !sheet.classList.contains('on')) { const r0 = myReqs(u.id)[0]; ui.reqAsked = myReqs(u.id).map(r => r.id).join(); openSheet(`<div class="stack"><div class="hd" style="font-size:24px;padding-right:44px">Pay for your ${esc(planById(r0.plan).name)}</div><p class="mut" style="margin:0">Pay in the Shop to start booking classes. You can close this and look around, but you can't book until it's paid.</p><button class="btn" data-act="checkout" data-p="${esc(r0.plan)}">Pay now</button><button class="btn o" data-act="close" style="border:0">Not now</button></div>`); }
   if (u.role === 'client' && !viewingAs() && (isDue(u.id) || payNear(u.id)) && ui.dueAsked !== (isDue(u.id) ? 'due' : 'near') + S.plans[u.id].end && !sheet.classList.contains('on')) { ui.dueAsked = (isDue(u.id) ? 'due' : 'near') + S.plans[u.id].end; openSheet(`<div class="stack"><div class="hd" style="font-size:24px;padding-right:44px">Setup payment for membership</div><p class="mut" style="margin:0">${isDue(u.id) ? 'Your Founder Membership payment was due ' + fmtDate(addDays(S.plans[u.id].end, 1)) + '. Set up recurring payments to keep booking classes. You can close this and look around, but you can\'t book until it\'s set up.' : 'Your first monthly charge is ' + fmtDate(S.plans[u.id].end) + '. Set up recurring payments now to keep booking classes after that date.'}</p><button class="btn" data-act="checkout" data-p="founder">Setup payment for membership</button><button class="btn o" data-act="close" style="border:0">Not now</button></div>`); }
 }
@@ -3133,6 +3289,8 @@ document.addEventListener('click', e => {
     case 'setuprestore': { let o; try { o = JSON.parse(document.getElementById('setupin').value); } catch (e) {} if (!o || o.app !== 'betterme-setup') { toast("That isn't a saved setup"); break; } SETUP_KEYS.forEach(k => { if (o[k] !== undefined) S[k] = o[k]; }); DB.save(); closeSheet(); render(); toast('Setup restored'); break; }
     case 'sview': ui.sview = d.v === 'member' ? 'member' : 'manage'; render(); break;
     case 'kview': ui.kview = d.v === 'money' ? 'money' : 'profile'; render(); mainEl.scrollTop = 0; break;
+    case 'help': ui.tab = 'help'; ui.hq = ''; render(); mainEl.scrollTop = 0; scrollTo(0, 0); break;
+    case 'helpback': ui.tab = 'profile'; render(); mainEl.scrollTop = 0; scrollTo(0, 0); break;
     case 'tab': ui.tab = d.t; ui.mqq = ''; if (d.t === 'classes' || d.t === 'schedule') ui.day = ui.day < today() ? today() : ui.day; render(); mainEl.scrollTop = 0; break;
     case 'mcm': ui.cm = (ui.cm||0) + Number(d.n); if (sheet.classList.contains('on')) mcPop(); else render(); break;
     case 'mcpop': ui.cm = 0; mcPop(); break;
@@ -3248,6 +3406,9 @@ document.addEventListener('click', e => {
     case 'compose': composeSheet(d.id); break;
     case 'annzoom': annZoom(d.id); break;
     case 'annzoomx': annZoomClose(); break;
+    case 'tournext': tourNext(); break;
+    case 'tourpush': tourPush(document.querySelector('#tour [data-act=tourpush]')); break;
+    case 'tourx': tourClose(); break;
     case 'annmgr': if (S.me !== 'coach') break; annMgr(); break;
     case 'annnew': if (S.me !== 'coach') break; annForm(''); break;
     case 'annedit': if (S.me !== 'coach') break; annForm(d.id); break;
@@ -3260,15 +3421,6 @@ document.addEventListener('click', e => {
       if (isLive()) { annLive(async () => { await sb.rest('/announcements?id=eq.' + a.id, {method: 'DELETE', headers: {Prefer: 'return=minimal'}}); annDelImg(a.img); }, 'Announcement deleted.'); break; }
       S.anns = annList().filter(x => x.id !== a.id); DB.save(); render(); annMgr(); toast('Announcement deleted.'); break; }
     case 'pushsetup': pushSheet(); break;
-    case 'setuphome': S.setup = S.setup || {}; S.setup[S.me] = {...setupOf(S.me), home:true}; DB.save(); setupSheet(); break;
-    case 'setuppush': {
-      if (livePush()) { enablePush().then(r => { if (r === 'ok') { S.pushOk = S.pushOk || {}; S.pushOk[S.me] = true; (S.prefs[S.me] = S.prefs[S.me] || {}).push = true; S.setup = S.setup || {}; S.setup[S.me] = {...setupOf(S.me), push:true}; DB.save(); setupSheet(); toast('Notifications are on.'); } else toast(pushMsg(r)); }); break; }
-      try { if (typeof Notification !== 'undefined' && Notification.requestPermission) Promise.resolve(Notification.requestPermission()).catch(() => {}); } catch (err) {}
-      S.pushOk = S.pushOk || {}; S.pushOk[S.me] = true; (S.prefs[S.me] = S.prefs[S.me] || {}).push = true;
-      S.setup = S.setup || {}; S.setup[S.me] = {...setupOf(S.me), push:true}; DB.save(); setupSheet(); break; }
-    case 'setupskip': S.setup = S.setup || {}; S.setup[S.me] = {...setupOf(S.me), pushSkip:true}; DB.save(); setupSheet(); break;
-    case 'setupgo': { const st = setupOf(S.me);
-      S.setup = S.setup || {}; S.setup[S.me] = {...st, home: !!(st.home || isStandalone()), push: !!(st.push || pushOn(S.me)), pushSkip:true, done:true, at:Date.now()}; DB.save(); closeSheet(); render(); toast('You\'re all set.'); break; }
     case 'loc': locSheet(d.l, d.c); break;
     case 'chopen': chSheet(d.id); break;
     case 'cmlike': { const ch = S.challenges.find(x => x.id === d.id), c = ch && (ch.comments || []).find(x => x.id === d.c); if (!c) break; c.likes = c.likes || {};
@@ -3525,23 +3677,24 @@ function noteHomeScreen() {
 }
 /* phone-browser members who have never opened the Home Screen app get a friendly "add the app" pop up.
    The server says whether they ever did (my_home_screen); if that is not available the pop up stays away.
-   Comes back every NUDGE_DAYS days after it was shown, at most NUDGE_MAX times. */
-const NUDGE_K = 'betterme-nudge', NUDGE_MAX = 4, NUDGE_DAYS = 3;
+   First 3 days after the welcome tour, again 10 days after it, then once a week until they open the Home Screen app. */
+const NUDGE_K = 'betterme-nudge', NUDGE_FIRST = 3, NUDGE_SECOND = 10, NUDGE_EVERY = 7;
 const nudgeSt = () => { try { return JSON.parse(localStorage.getItem(NUDGE_K)) || {}; } catch (e) { return {}; } };
 const isPhoneBrowser = () => !isStandalone() && (isIOS() || /Android/i.test(navigator.userAgent || ''));
+/* when the next reminder may show. A second one never comes less than 3 days after a first one that was seen late */
+function nudgeAt(u) {
+  const {n = 0, at = 0} = nudgeSt(), tour = setupOf(u).at || 0, D = 864e5;
+  return !n ? tour + NUDGE_FIRST * D : n === 1 ? Math.max(tour + NUDGE_SECOND * D, at + NUDGE_FIRST * D) : at + NUDGE_EVERY * D;
+}
 function nudgeDue() {
-  const u = me(), st = nudgeSt();
-  return !!(u && u.role === 'client' && !viewingAs() && isLive() && sb.sess() && isPhoneBrowser() && setupDone(u.id) && (st.n || 0) < NUDGE_MAX && Date.now() - (st.at || 0) >= NUDGE_DAYS * 864e5);
+  const u = me();
+  return !!(u && u.role === 'client' && !viewingAs() && isLive() && sb.sess() && isPhoneBrowser() && setupDone(u.id) && Date.now() >= nudgeAt(u.id));
 }
 function nudgeSheet() {
-  const ios = isIOS();
-  const steps = ios
-    ? `<ol class="steps"><li><span class="n">1</span><span>Tap Share <span class="ki">${ico('share', 16)}</span> at the bottom of Safari</span></li><li><span class="n">2</span><span>Tap <b>Add to Home Screen</b> <span class="ki">${ico('plus', 16)}</span></span></li><li><span class="n">3</span><span>Open <b>BetterMe</b> from your Home Screen</span></li></ol>`
-    : `<ol class="steps"><li><span class="n">1</span><span>Open your browser menu</span></li><li><span class="n">2</span><span>Tap <b>Add to Home screen</b> or <b>Install app</b></span></li><li><span class="n">3</span><span>Open <b>BetterMe</b> from your Home screen</span></li></ol>`;
   openSheet(`<div class="xwrap"><button class="xbtn" data-act="close" aria-label="Close">${ico('x', 20)}</button></div>
     <div class="hd" style="font-size:24px;text-align:center;padding:0 44px">Get the BetterMe app</div>
-    <p class="mut sm" style="text-align:center;margin:6px 0 16px">Add it to your Home Screen to book faster and get class changes from Coach Kwan.</p>
-    <div class="card">${steps}</div>`);
+    <p class="mut sm" style="text-align:center;margin:6px 0 16px">Add it to your Home Screen and turn on notifications, so you never miss a class change from Coach Kwan.</p>
+    <div class="card remsteps">${stepList(homeSteps(['Tap <b>Turn on notifications</b>, then <b>Allow</b>']))}</div>`);
   ui.sheetKind = 'nudge';
 }
 async function installNudge() {
@@ -3664,11 +3817,12 @@ async function resume(buy, code) {
 /* on opening: tidy the address, then open the account this browser is signed in to */
 function enter(linked) {
   let u; try { u = new URL(location.href); } catch (e) { return; }
-  const q = u.searchParams, app = q.get('app'), as = q.get('as'), buy = q.get('buy'), code = (q.get('promo') || '').slice(0, 20);
-  if (['app', 'as', 'buy', 'promo', 'email'].filter(k => q.has(k)).map(k => q.delete(k)).length) history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+  const from = location.search;
+  const q = u.searchParams, app = q.get('app'), as = q.get('as'), tour = q.has('tour'), q0 = q.get('tour'), buy = q.get('buy'), code = (q.get('promo') || '').slice(0, 20);
+  if (['app', 'as', 'tour', 'buy', 'promo', 'email'].filter(k => q.has(k)).map(k => q.delete(k)).length) history.replaceState(history.state, '', u.pathname + u.search + u.hash);
   if (GW_TOK || OPT_TOK || LEGAL_PG || linked) return;
   if (TESTING && ['coach', 'admin', 'u1'].includes(as)) {   /* sample logins in the beta homepage's sign-in pop-up */
-    S.me = as; ui.signAsked = false; ui.tab = as === 'coach' ? 'today' : as === 'admin' ? 'schedule' : 'home'; ui.day = today(); history.replaceState(history.state, '', new URL(document.baseURI).pathname); return;
+    ui.sample = from; S.me = as; ui.signAsked = false; ui.tourGo = tour && as === 'u1' && q0 !== 'reminder'; ui.nudgeGo = as === 'u1' && q0 === 'reminder'; ui.tab = as === 'coach' ? 'today' : as === 'admin' ? 'schedule' : 'home'; ui.day = today(); history.replaceState(history.state, '', new URL(document.baseURI).pathname); return;
   }
   if (sb.sess() && (app === 'resume' || !S.me)) resume(buy, code);
   else if (!S.me && !STAY) goHome('?app=join');   /* only if the script at the top of the file could not tell */
@@ -3852,9 +4006,10 @@ document.addEventListener('submit', e => {
     if (!v.t) return toast('Tick the box to agree to the terms.');
     const doneSign = () => {
       const at = Date.now();
+      if (!signOf(u.id)) setSetup({fresh: true});   /* first signature on this device: the whole welcome tour */
       S.signs = S.signs || {};
       S.signs[u.id] = {waiver:{v:LEGAL.waiver.v, at, name}, terms:{v:LEGAL.terms.v, at}, privacy:{v:LEGAL.privacy.v, at}};
-      DB.save(); closeSheet(); render(); toast('Signed. You\'re all set to book.');
+      DB.save(); closeSheet(); render(); if (!document.getElementById('tour')) toast('Signed. You\'re all set to book.');
       const next = ui.afterSign; ui.afterSign = null; if (next) next();
     };
     if (isLive()) {
@@ -4139,6 +4294,7 @@ function endSwipe(e) {
 document.addEventListener('pointerup', endSwipe);
 document.addEventListener('pointercancel', endSwipe);
 document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'hq') { ui.hq = e.target.value; helpFind(); return; }
   if (e.target && e.target.id === 'mq') { ui.mqq = e.target.value; memFind(); return; }
   if (e.target.form && e.target.form.id === 'annform') annPrev();
   if (e.target.form && e.target.form.id === 'campform' && e.target.type !== 'file') campInput(e.target);
@@ -4196,7 +4352,7 @@ document.addEventListener('change', async e => {
   }
 });
 document.addEventListener('gesturestart', e => e.preventDefault());
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (annZoomClose()) return; if (sheet.classList.contains('on') && !sheetLocked()) closeSheet(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (annZoomClose() || tourClose()) return; if (sheet.classList.contains('on') && !sheetLocked()) closeSheet(); } });
 document.addEventListener('click', e => { const b = document.getElementById('annbox'); if (b && e.target === b && DOWN_T === b) annZoomClose(); });
 
 function versionLabel() { const v = APP_VERSION, h = +v.slice(8, 10); return 'Version ' + (+v.slice(4, 6)) + '/' + (+v.slice(6, 8)) + ' ' + (h % 12 || 12) + ':' + v.slice(10, 12) + (h >= 12 ? ' PM' : ' AM'); }
@@ -4211,7 +4367,7 @@ function coGo() { clearTimeout(coTimer); coTimer = setTimeout(coReset, 6000); }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') coReset(); });
 window.addEventListener('pageshow', coReset);
 window.addEventListener('focus', coReset);
-const APP_VERSION = '20261228002000';
+const APP_VERSION = '20261228060000';
 /* the cache-busting ?v= only needs to exist for the reload; tidy the address afterward (keeps path, other params and hash) */
 try { const u = new URL(location.href); if (u.searchParams.has('v')) { u.searchParams.delete('v'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } } catch (e) {}
 /* show the plain site address (bettermefitness.app), not /join/, so Add to Home Screen lists it; the app file stays in join/ and opening the plain address brings signed-in people back here */
@@ -4221,6 +4377,10 @@ async function checkUpdate() {
     const r = await fetch('version.json?t=' + Date.now(), {cache:'no-store'});
     if (!r.ok) return;
     const j = await r.json();
+    if (j.v && j.v !== APP_VERSION && ui.sample) {   /* beta test links: open the same link again, not the homepage. Once only, in case the new version isn't out everywhere yet */
+      if (ui.sample.indexOf('v=' + j.v) < 0) location.replace(new URL('join/index.html' + ui.sample.replace(/&v=\d+/, '') + '&v=' + j.v, document.baseURI).href);
+      return;
+    }
     if (j.v && j.v !== APP_VERSION) location.replace(location.pathname + '?v=' + encodeURIComponent(j.v) + location.hash);
   } catch (e) {}
 }
